@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { Dashboard } from '../pageObjects/Dashboard';
 
-test.describe('addProject', () => {
+test.use({ storageState: { cookies: [], origins: [] } });
+
+test.describe('addBoard', () => {
   // navigate to dashboard
   test.beforeEach(async ({ page }) => {
     await page.goto('http://localhost:3000/login/');
@@ -20,16 +22,18 @@ test.describe('addProject', () => {
 
   test('createEmptyBoard', async ({ page }) => {
     const boardName = 'Empty';
+    const templateName = 'Empty'
     const listNames = ['Done'];
-    const DashboardPage = new Dashboard(page, boardName);
-    await DashboardPage.createBoard(boardName, listNames);
+    const DashboardPage = new Dashboard(page, boardName, templateName);
+    await DashboardPage.createBoard(boardName, templateName, listNames);
   });
 
   test('createKanban', async ({ page }) => {
     const boardName = 'Kanban';
+    const templateName = 'Kanban';
     const listNames = ['Open', 'Todo', 'In Progress', 'To Test', 'Done'];
-    const DashboardPage = new Dashboard(page, boardName);
-    await DashboardPage.createBoard(boardName, listNames);
+    const DashboardPage = new Dashboard(page, boardName, templateName);
+    await DashboardPage.createBoard(boardName, templateName, listNames);
   });
 });
 
