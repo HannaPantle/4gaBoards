@@ -4,8 +4,8 @@ import { test, expect } from '@playwright/test';
 test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe('createUser', () => {
-  // log in and navigate to dashboard
   test.beforeEach(async ({ page }) => {
+    // log in and navigate to dashboard
     await page.goto('http://localhost:3000/login/');
     await page.locator("input[name='emailOrUsername']").fill('demo');
     await page.locator("input[name='password']").fill('demo');

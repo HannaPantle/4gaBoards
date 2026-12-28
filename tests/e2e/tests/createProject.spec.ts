@@ -18,10 +18,14 @@ test.describe('newProject', () => {
     const projectName = 'PlaywrightTests';
     const sidebar = page.locator('[class^=Sidebar_sidebar]');
     await sidebar.getByRole('button', { name: 'Add Project' }).click();
-    const popup = page.locator('[class^=Popup_popup]');
+    var popup = page.locator('[class^=Popup_popup]');
     await expect(popup.locator('[class^=PopupHeader_content]', { hasText: 'Add Project' })).toBeVisible();
     await popup.getByPlaceholder('Enter project name...').fill(projectName);
+    await popup.getByRole('button', { name: 'Add Project' }).click();
     await expect(page.locator('[class^=Header_title]', { hasText: projectName }));
-    await expect(page.getByRole('button', { name: projectName }));
+    //await expect(page.getByRole('button', { name: projectName })).toBeVisible();
+    await expect(sidebar.getByRole('button', { name: projectName })).toBeVisible();
+    //var header = page.locator('[class^=Header_wrapper]');
+    //await expect(header.locator('[class^=Header_title]', { hasText: projectName })).toBeVisible();
   });
 });
